@@ -337,7 +337,9 @@ def draw():
 def main():
     bundled = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                            "entry.png")
-    for target in ("/output/entry.png", os.path.join("output", "entry.png")):
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    for target in (os.path.join(out_dir, "entry.png"),
+                   os.path.join("output", "entry.png")):
         try:
             os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
             try:
